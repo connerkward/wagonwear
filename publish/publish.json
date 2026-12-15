@@ -1,0 +1,78 @@
+{
+  "mod_id": "tradewind_wagons",
+  "display_name": "Wagons and Carts for Icy's Better Horses",
+  "slug": "tradewind_wagons",
+  "summary": "Wheel wear for Icy's Better Horses carts and Trotting Wagons wagons, plus a hand-pulled push cart. A worn-out wagon stops until you fit a spare wheel. Never destroys the wagon.",
+  "license_id": "MIT",
+  "version_from": "build.gradle",
+  "jar": "build/libs/tradewind_wagons-1.21.1-neoforge-{version}.jar",
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "transportation",
+    "game-mechanics"
+  ],
+  "curseforge_categories": [
+    "Adventure and RPG",
+    "Mobs"
+  ],
+  "dependencies": [
+    {
+      "name": "Icy's Better Horses",
+      "modrinth": "icys-better-horses",
+      "curseforge": "icys-better-horses",
+      "type": "required"
+    },
+    {
+      "name": "Trotting Wagons",
+      "modrinth": "trotting-wagons",
+      "curseforge": "trotting-wagons",
+      "type": "optional"
+    },
+    {
+      "name": "GeckoLib",
+      "modrinth": "geckolib",
+      "curseforge": "geckolib",
+      "type": "optional"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/wagonwear",
+    "issues": "https://github.com/connerkward/wagonwear/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "curseforge": "publish/CURSEFORGE.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon-512.png"
+  },
+  "gallery": [
+    {
+      "file": "tradewind_wagons-01-push-cart.png",
+      "title": "Push cart",
+      "description": "The hand-pulled push cart (tradewind_wagons:push_cart), with a broken-down one behind it."
+    },
+    {
+      "file": "tradewind_wagons-02-broken-down.png",
+      "title": "Broken down",
+      "description": "Worn-out wheels never destroy a wagon: it breaks down, smokes and stays put until a spare wheel is fitted."
+    },
+    {
+      "file": "tradewind_wagons-03-cart-yard.png",
+      "title": "Cart yard",
+      "description": "Healthy and broken push carts next to an Icy's Better Horses horse."
+    }
+  ],
+  "export": {
+    "exclude": [
+      "tools/provision_test_server.sh",
+      "tools/live_test_*.js",
+      "tools/capture/**",
+      "build/**",
+      "run/**",
+      "libs/**",
+      ".gradle/**"
+    ],
+    "jar_exclude": []
+  }
+}

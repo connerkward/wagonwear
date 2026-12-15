@@ -1,0 +1,61 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/connerkward/wagonwear/issues"
+
+[[mods]]
+modId="tradewind_wagons"
+version="${file.jarVersion}"
+displayName="Wagons and Carts for Icy's Better Horses"
+displayURL="https://modrinth.com/mod/wagonwear"
+authors="connerkward"
+logoFile="logo.png"
+credits="Built against Icy's Better Horses by Icywhenhot (BML-1.0) and Trotting Wagons by Favouriteless. No code or assets from either are copied or shipped."
+description='''
+Wheel wear for Icy's Better Horses carts and Trotting Wagons wagons (fed by Improved Horseshoes for Icy's pull signal when installed), spare-wheel repair at its Farrier Station, plus a hand-pulled push cart (tradewind_wagons:push_cart) that shares the same wear. Wagons are never destroyed by wear: they break down and stay stopped until a spare wheel is fitted by right-click. Broken wagons get a crashed look on clients that have this mod. Must be installed on both client and server.
+'''
+
+[[dependencies.wagonwear]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wagonwear]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wagonwear]]
+modId="icys_better_horses"
+type="required"
+versionRange="[2.1.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.wagonwear]]
+modId="trotting_wagons"
+type="optional"
+versionRange="[21.0.2,)"
+ordering="AFTER"
+side="BOTH"
+
+# GeckoLib comes with Icy's Better Horses (which requires it on clients); wagonwear only uses it for the client-side crashed look.
+[[dependencies.wagonwear]]
+modId="geckolib"
+type="optional"
+versionRange="[4.7.5,)"
+ordering="AFTER"
+side="BOTH"
+
+# Soft link to hoofwear ("Improved Horseshoes for Icy"). With it present, hoofwear is the only detector of "a horse is pulling this
+# wagon" and wear accrues from its signal; the Farrier Station gains wheel repair. AFTER = hoofwear's API is loaded first.
+[[dependencies.wagonwear]]
+modId="tradewind_horseshoes"
+type="optional"
+versionRange="[1.5.0,)"
+ordering="AFTER"
+side="BOTH"

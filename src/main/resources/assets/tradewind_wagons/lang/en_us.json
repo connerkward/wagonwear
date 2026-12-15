@@ -1,0 +1,13 @@
+{
+  "message.tradewind_wagons.state.worn": "The wagon's wheels are getting worn.",
+  "message.tradewind_wagons.state.damaged": "The wagon's wheels are badly damaged — carry a spare wheel.",
+  "message.tradewind_wagons.state.broken": "A wheel has given out. The wagon is stopped until a spare wheel is fitted.",
+  "message.tradewind_wagons.condition": "Wheels: %s%%",
+  "message.tradewind_wagons.replaced": "Fitted a fresh wheel.",
+  "message.tradewind_wagons.good": "The wheels are in good condition.",
+  "message.tradewind_wagons.push_cart.grab": "You take hold of the cart. Right-click again to let go; sneak + right-click opens its storage.",
+  "message.tradewind_wagons.push_cart.release": "You let go of the cart.",
+  "item.tradewind_wagons.push_cart": "Push Cart",
+  "entity.tradewind_wagons.push_cart": "Push Cart",
+  "tooltip.tradewind_wagons.wheel_wear": "Wheel wear: %s%%"
+}

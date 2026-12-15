@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "WIW"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:boats"
+    },
+    "W": {
+      "tag": "tradewind_wagons:wheels"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "tradewind_wagons:push_cart",
+    "count": 1
+  }
+}
