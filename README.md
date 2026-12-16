@@ -19,7 +19,7 @@ Wagons are never destroyed by wear. Wheels wear with distance; at the limit a wh
 
 ## With Improved Horseshoes for Icy (`hoofwear`) - optional, both directions
 Each mod works alone. Together:
-- **One pull detector.** Hoofwear alone decides "this horse is pulling this wagon" (Icy's Horse Cart, or a Trotting Wagons wagon Icy's has hitched the horse to) and publishes it as `CartPullEvent.Start/Stop/Distance` on the game bus. With hoofwear present, wagonwear does **not** measure Icy's-cart or Trotting-Wagons movement itself: their wear accrues from `CartPullEvent.Distance` only, so the two mods cannot disagree (hoofwear's own 1.5x cart hoof wear uses the same detector). Without hoofwear, wagonwear measures the wagon's own movement as before. The push cart is unaffected (player-pulled, always self-measured). Consequence: with hoofwear installed, a horse-drawn wagon that hoofwear does not see as pulled (horse not hitched by Icy's) accrues no wear.
+- **One pull detector.** Hoofwear alone decides "this horse is pulling this wagon" (Icy's Horse Cart, or a Trotting Wagons wagon Icy's has hitched the horse to) and publishes it as `CartPullEvent.Start/Stop/Distance` on the game bus. With hoofwear present, wagonwear does **not** measure Icy's-cart or Trotting-Wagons movement itself: their wear accrues from `CartPullEvent.Distance` only, so the two mods cannot disagree (hoofwear's own 1.5x cart hoof wear uses the same detector). Without hoofwear, wagonwear measures the wagon's own movement as before. Consequence: with hoofwear installed, a horse-drawn wagon that hoofwear does not see as pulled (horse not hitched by Icy's) accrues no wear.
 - **Farrier Station: wheel repair.** Wagonwear registers `tradewind_wagons:wheel_repair` with hoofwear's `HoofWearApi.registerFarrierService`: a worn spare wheel (left) + iron ingots (right) -> repaired wheel, `service.ironWearPerIngot` (35) wear per ingot, 0 XP.
 
 ## Trotting Wagons: wear accounting and the HP pool
@@ -28,25 +28,13 @@ Trotting Wagons' own HP pool (combat damage, destroys the wagon at 0) is **mappe
 
 - **Broken-down look (client):** a broken wagon loses a rear wheel, its tail sags, and it smokes and sheds splinters. Wagons from Trotting Wagons and Icy's are redrawn via GeckoLib's render events (needs the mod on the client; a client without it just doesn't see the look).
 
-## Push Cart (`tradewind_wagons:push_cart`) - the human pull cart
-The "player draft class": a hand cart a player hauls instead of a horse. Written from scratch (the existing Pull Cart mods are GPL-2.0 and cannot go in an MIT mod). Crafted from **a boat + 2 wheels + an iron ingot as the axle** (`tradewind_wagons:wheels` tag, so Icy's wheel works).
-- **Grab / let go:** right-click the cart to take hold (action-bar message), right-click again to let go. It trails you by a short handle, climbs one-block steps, and lets go if you get more than 6 blocks ahead, die, leave, or the wheels break. Hit it to pick it up (contents drop).
-- **Storage (max load):** sneak + right-click opens its storage, 9 slots (`pushCart.storageRows`, 1 to 3). A horse wagon carries far more. Contents persist.
-- **Slower than a horse:** the puller's walking speed is cut by `pushCart.slowdown` (30 %) plus up to `pushCart.loadSlowdown` (30 %) more as slots fill; the cart itself caps at 0.22 blocks/tick. Full cart = about 60 % of normal walking speed.
-- **Small wheels:** wear is multiplied by `pushCart.wearMultiplier` (3x), about 2000 blocks off-road per wheel (a horse wagon: 6000). A full cart also adds up to `wear.loadCap` extra wear. Same wheel item, `tradewind_wagons:wear` component, Farrier Station `wheel_repair`, wheels-only damage, broken wheel = dead stop (the cart is dropped and held still) as for every wagon.
-- **One detector:** the push cart is player-pulled, so only wagonwear measures it; hoofwear's pull signal covers horses only.
-Own ModelPart model with spoked wheels and a generated texture; needs the mod on both client and server.
-
 ## Config — `config/tradewind_wagons-common.toml`
 | key | default |
 |---|---|
 | `wear.blocksPerPoint` | 60 (≈ 6000 blocks off-road per wheel) |
 | `wear.roadMultiplier` | 0.5 |
 | `wear.loadPerPassenger` / `wear.loadCap` | 0.1 / 0.5 |
-| `wear.wearPlayerWagonsOnly` | true (only wagons with a player aboard, on/leading the horse, or hauling the push cart wear; NPC/caravan and `civlayer.convoy` wagons never) |
-| `pushCart.wearMultiplier` | 3.0 |
-| `pushCart.slowdown` / `pushCart.loadSlowdown` | 0.3 / 0.3 |
-| `pushCart.storageRows` | 1 (9 slots) |
+| `wear.wearPlayerWagonsOnly` | true (only wagons with a player aboard, on/leading the horse wear; NPC/caravan and `civlayer.convoy` wagons never) |
 | `service.ironWearPerIngot` | 35 |
 | `hosts.trottingWagons` / `hosts.icysCart` | true / true |
 | `messages` | true |
@@ -54,7 +42,7 @@ Own ModelPart model with spoked wheels and a generated texture; needs the mod on
 Datapack-overridable: `data/tradewind_wagons/tags/item/wheels.json`, `data/tradewind_wagons/tags/block/roads.json`.
 
 ## Install
-NeoForge 1.21.1 (21.1.x, built against 21.1.268, Java 21). Put the jar in `mods/` on **both client and server** (it registers an entity and an item). Requires Icy's Better Horses >= 2.1.0 (which itself needs GeckoLib). Optional: Trotting Wagons >= 21.0.2, Improved Horseshoes for Icy (hoofwear) >= 1.5.0, GeckoLib >= 4.7.5 (crashed look). Current version 0.5.0. Tested with Icy's 2.1.8, Trotting Wagons 21.0.2, GeckoLib 4.9.6.
+NeoForge 1.21.1 (21.1.x, built against 21.1.268, Java 21). Put the jar in `mods/` on **both client and server** (it registers an entity and an item). Requires Icy's Better Horses >= 2.1.0 (which itself needs GeckoLib). Optional: Trotting Wagons >= 21.0.2, Improved Horseshoes for Icy (hoofwear) >= 1.5.0, GeckoLib >= 4.7.5 (crashed look). Current version 1.1.1. Tested with Icy's 2.1.8, Trotting Wagons 21.0.2, GeckoLib 4.9.6.
 
 ## Compatibility
 - Requires **Icy's Better Horses ≥ 2.1.0** (mod id `icys_better_horses`). **Trotting Wagons ≥ 21.0.2** (1.21.1) is optional — adapters load only when their host is present.
@@ -62,8 +50,8 @@ NeoForge 1.21.1 (21.1.x, built against 21.1.268, Java 21). Put the jar in `mods/
 - Combat damage still destroys wagons through each host's own model (Icy's hit accumulator, Trotting Wagons HP). Wear never destroys.
 
 ## Known limitations / untested
-- Server-side wear, data attachment and breakdown are verified on NeoForge 1.21.1 for Icy's carts, Trotting Wagons and the push cart. The crashed look was seen in a real 1.21.1 client for the push cart, the Trotting Wagons Conestoga and Icy's horse cart. Not seen: Royal/Armored wagons.
-- Untested: wheel roll direction, hand-crafting the recipe in survival.
+- Server-side wear, data attachment and breakdown are verified on NeoForge 1.21.1 for Icy's carts and Trotting Wagons. The crashed look was seen in a real 1.21.1 client for the Trotting Wagons Conestoga and Icy's horse cart. Not seen: Royal/Armored wagons.
+- Untested: wheel roll direction.
 - Wear skips any entity (wagon or pulling horse) carrying the entity tag `civlayer.convoy` (used by a companion caravan mod; harmless without it). Not configurable yet.
 
 ## Build
@@ -76,3 +64,6 @@ Inside the monorepo the build also finds `../hoofwear-mod/build/libs/tradewind_h
 
 ## License
 MIT. Built against Icy's Better Horses (BML-1.0) and Trotting Wagons as compile-only dependencies; no code or assets from either are included.
+
+## Push cart moved
+The hand-pulled push cart is its own mod since 1.1.0: **Push Carts: Repushed** (`tradewind_push_carts`), standalone, no Icy's needed. This mod no longer registers `tradewind_wagons:push_cart`.

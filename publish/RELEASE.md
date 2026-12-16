@@ -17,7 +17,7 @@ Jar: `tradewind_wagons-1.21.1-neoforge-0.5.0.jar`, built from `build.gradle` (`v
 3. Submit for review.
 
 ## CurseForge (fields in `CURSEFORGE.md`)
-1. Create the project: name, slug, summary, category, licence, links, logo `icon-400.png`, description.
+1. Create the project: name, slug, summary, category, licence, links, logo `icon.png`, description.
 2. Upload the jar: 1.21.1, NeoForge, beta, relations, changelog. Wait for approval.
 
 ## After publish

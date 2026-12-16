@@ -37,7 +37,6 @@ public final class WagonWearClient {
     private static final Look ROYAL = new Look(new String[]{"octagon4"}, 1.11, 0.66);
     private static final Look CONESTOGA = new Look(new String[]{"bone"}, 1.00, 0.53);
     private static final Look ICYS = new Look(new String[]{"wheel3", "wheel5"}, 1.15, 0.69);
-    static final Look PUSH_CART = new Look(new String[0], 0.656, 0.4375);
 
     // Pre/Post bracket one render call: remember what Pre changed so Post undoes exactly that.
     private static boolean pushed = false;
@@ -55,15 +54,9 @@ public final class WagonWearClient {
         return switch (id) {
             case "trotting_wagons:royal_wagon" -> ROYAL;
             case "trotting_wagons:conestoga_wagon", "trotting_wagons:armored_wagon" -> CONESTOGA;
-            case "tradewind_wagons:push_cart" -> PUSH_CART;
             default -> ICYS; // Icy's cart and large cart
         };
     }
-
-    /** Roll degrees for the push cart renderer (same maths, one source). */
-    public static float pushCartRollDegrees() { return PUSH_CART.rollDegrees(); }
-
-    public static double pushCartHalfTrack() { return PUSH_CART.halfTrack(); }
 
     @SubscribeEvent
     public static void onPreRender(GeoRenderEvent.Entity.Pre ev) {

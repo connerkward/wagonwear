@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jar name: `tradewind_wagons-1.21.1-neoforge-<version>.jar`.
 
+## [1.1.1]
+
+### Fixed
+- A wagon whose wheels were broken some way other than ordinary driving (a command, another mod) now shows the broken-down look to nearby players too; before, only wear that ran out on the road did.
+
+## [1.1.0]
+
+### Changed
+- Push cart moved to its own mod, Push Carts: Repushed (`tradewind_push_carts`). This mod no longer adds `tradewind_wagons:push_cart`; the new mod aliases the old id, so carts in existing worlds carry over.
+- Removed the `pushCart.*` config keys.
+
 ## [0.5.0]
 
 First public release, for Minecraft 1.21.1 on NeoForge. Needs Icy's Better Horses; Trotting Wagons, GeckoLib and Improved Horseshoes for Icy are optional.

@@ -40,6 +40,8 @@ public final class WagonWearEvents {
     private static final List<WagonHost> HOSTS = new ArrayList<>();
     private static final Map<Entity, WagonHost> TRACKED = new WeakHashMap<>();
     private static final Map<Entity, Vec3> LAST = new WeakHashMap<>();
+    /** What clients were last told about each wagon, so a broken flag changed from outside (data command, other mod) still syncs. */
+    private static final Map<Entity, Boolean> SYNCED = new WeakHashMap<>();
 
     private WagonWearEvents() {}
 
@@ -61,6 +63,7 @@ public final class WagonWearEvents {
     public static void onLeave(EntityLeaveLevelEvent ev) {
         TRACKED.remove(ev.getEntity());
         LAST.remove(ev.getEntity());
+        SYNCED.remove(ev.getEntity());
     }
 
     @SubscribeEvent
@@ -82,7 +85,11 @@ public final class WagonWearEvents {
     private static void tickWagon(ServerLevel level, Entity wagon, WagonHost host) {
         Vec3 now = wagon.position();
         Vec3 prev = LAST.put(wagon, now);
-        if (WagonCondition.broken(wagon)) {
+        boolean isBroken = WagonCondition.broken(wagon);
+        Boolean told = SYNCED.get(wagon);
+        if (told == null ? isBroken : told != isBroken) WagonWearNet.broadcast(wagon, isBroken);
+        SYNCED.put(wagon, isBroken);
+        if (isBroken) {
             host.holdStopped(wagon);
             return;
         }

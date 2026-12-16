@@ -1,11 +1,11 @@
 # CurseForge listing: Wagons and Carts for Icy's Better Horses
 
-CurseForge project creation rules (checked 2026-12-03): summary short and not copied from the description; avatar 400x400 (`publish/icon-400.png`); automated plus manual review; changelog required per file; no third-party download links. Numeric summary limit, category list and licence dropdown were not verifiable from the public pages.
+CurseForge project creation rules (checked 2026-12-03): summary short and not copied from the description; avatar 400x400 (`publish/icon.png`); automated plus manual review; changelog required per file; no third-party download links. Numeric summary limit, category list and licence dropdown were not verifiable from the public pages.
 
 ## Project
 - Name: Wagons and Carts for Icy's Better Horses
 - Slug: `wagonwear` (check availability at creation; not rechecked here, CurseForge needs a logged-in page)
-- Summary: Wheel wear for Icy's Better Horses and Trotting Wagons wagons, plus a push cart. A broken wagon stops until a spare wheel is fitted.
+- Summary: Wheel wear for Icy's Better Horses and Trotting Wagons wagons. A broken wagon stops until a spare wheel is fitted.
 - Class: Mods. Category: pick from the dropdown (Adventure and RPG or Mobs; Transportation if listed)
 - Game version: 1.21.1. Mod loader: NeoForge. Environment: required on client and server
 - License: MIT
