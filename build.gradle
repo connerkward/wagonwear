@@ -28,11 +28,11 @@ repositories {
 }
 
 // hoofwear ("Improved Horseshoes for Icy") is a soft dependency: its cart-pull event and Farrier Station registry are compile-only here and
-// never shipped. Jar lookup order: -PhoofwearJar=<path>, libs/hoofwear-*.jar, then ../hoofwear-mod/build/libs (monorepo; build it first).
+// never shipped. Jar lookup order: -PhoofwearJar=<path>, libs/hoofwear-*.jar or libs/tradewind_horseshoes-*.jar (the Better Horseshoes jar).
 def hoofwearJar = project.hasProperty('hoofwearJar') ? file(project.property('hoofwearJar')) :
-        (fileTree(dir: 'libs', include: 'hoofwear-*.jar').files + fileTree(dir: '../hoofwear-mod/build/libs', include: 'tradewind_horseshoes-1.21.1-neoforge-*.jar').files)
+        (fileTree(dir: 'libs', include: 'hoofwear-*.jar').files + fileTree(dir: 'libs', include: 'tradewind_horseshoes-1.21.1-neoforge-*.jar').files)
                 .sort().reverse().with { it ? it.first() : null }
-if (hoofwearJar == null || !hoofwearJar.exists()) throw new GradleException("Missing hoofwear API jar: put hoofwear-*.jar in libs/, pass -PhoofwearJar=<path>, or build ../hoofwear-mod first")
+if (hoofwearJar == null || !hoofwearJar.exists()) throw new GradleException("Missing hoofwear API jar: put hoofwear-*.jar in libs/, pass -PhoofwearJar=<path>, or put the Better Horseshoes jar there")
 
 dependencies {
     compileOnly files(hoofwearJar)

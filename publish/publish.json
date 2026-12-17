@@ -50,19 +50,19 @@
   },
   "gallery": [
     {
+      "file": "wagonwear-04-hitched-cart-by-the-village-bell.png",
+      "title": "A hitched cart in the village",
+      "description": "A horse and cart wait by the village bell. Every trip on the road wears the wheels."
+    },
+    {
+      "file": "wagonwear-05-broken-down-cart-missing-wheel.png",
+      "title": "Broken down",
+      "description": "When the wheels give out the cart loses one, tips onto its axle and smokes until you fit a spare."
+    },
+    {
       "file": "wagonwear-01-hitched-cart.png",
       "title": "Hitched cart",
       "description": "A horse hitched to a covered cart on a dirt road."
-    },
-    {
-      "file": "wagonwear-02-cart-beside-horse.png",
-      "title": "Cart and horse",
-      "description": "An Icy cart set down beside its horse, wheels ready for the road."
-    },
-    {
-      "file": "wagonwear-03-cart-three-quarter-view.png",
-      "title": "The cart up close",
-      "description": "The cart from the side: these are the wheels that wear."
     }
   ],
   "export": {
