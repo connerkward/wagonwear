@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jar name: `tradewind_wagons-1.21.1-neoforge-<version>.jar`.
 
+## [1.1.2]
+
+- When you get on, a wagon tells you what condition its wheels are in. If a horse cannot pull because the cart behind has a broken wheel, it says so.
+
 ## [1.1.1]
 
 ### Fixed

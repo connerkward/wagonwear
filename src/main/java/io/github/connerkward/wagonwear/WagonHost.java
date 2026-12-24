@@ -20,6 +20,9 @@ public interface WagonHost {
     /** Host-specific "a player drives this" beyond passengers (an Icy's cart's ridden horse). */
     default boolean drivenByPlayer(Entity wagon) { return false; }
 
+    /** True when {@code horse} is hitched to this wagon, so its rider can be told why it will not move. */
+    default boolean pulledBy(Entity wagon, Entity horse) { return false; }
+
     /** Called every tick while the wagon is broken down: keep it from moving. */
     void holdStopped(Entity wagon);
 }

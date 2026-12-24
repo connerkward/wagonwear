@@ -22,6 +22,10 @@ final class IcysCartHost implements WagonHost {
         return horse != null && WagonWearEvents.playerOnHorse(horse);
     }
 
+    @Override public boolean pulledBy(Entity wagon, Entity horse) {
+        return ((HorseCartEntity) wagon).boundHorse() == horse;
+    }
+
     @Override public void holdStopped(Entity wagon) {
         AbstractHorse horse = ((HorseCartEntity) wagon).boundHorse();
         if (horse == null) return;

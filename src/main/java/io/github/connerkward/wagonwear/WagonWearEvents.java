@@ -173,10 +173,39 @@ public final class WagonWearEvents {
     @SubscribeEvent
     public static void onMount(EntityMountEvent ev) {
         if (!ev.isMounting() || !(ev.getEntityMounting() instanceof ServerPlayer player)) return;
-        Entity wagon = ev.getEntityBeingMounted();
-        if (!TRACKED.containsKey(wagon) || !WagonWearConfig.MESSAGES.get()) return;
-        player.displayClientMessage(Component.translatable("message.tradewind_wagons.condition",
-                WearModel.conditionPercent(WagonCondition.wear(wagon))), true);
+        if (!WagonWearConfig.MESSAGES.get()) return;
+        SEATED.put(player, player.level().getGameTime() + AFTER_MOUNT_LINE);
+    }
+
+    /** Players who just sat down, with the tick to tell them how the wheels are. */
+    private static final Map<ServerPlayer, Long> SEATED = new java.util.WeakHashMap<>();
+    /** The client writes its own "press Shift to dismount" over the hotbar for 60 ticks; anything sent as you mount is never seen. */
+    private static final int AFTER_MOUNT_LINE = 50;
+
+    @SubscribeEvent
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post ev) {
+        if (!(ev.getEntity() instanceof ServerPlayer player)) return;
+        Long at = SEATED.get(player);
+        if (at == null || player.level().getGameTime() < at) return;
+        SEATED.remove(player);
+        Component line = seatedLine(player.getVehicle());
+        if (line != null) player.displayClientMessage(line, true);
+    }
+
+    /** On a wagon: how the wheels are. On a horse hitched to a broken one: why it will not move. Null: nothing to say. */
+    @javax.annotation.Nullable
+    static Component seatedLine(@javax.annotation.Nullable Entity seat) {
+        if (seat == null) return null;
+        if (TRACKED.containsKey(seat)) {
+            return Component.translatable("message.tradewind_wagons.condition", WearModel.conditionPercent(WagonCondition.wear(seat)));
+        }
+        for (Map.Entry<Entity, WagonHost> en : TRACKED.entrySet()) {
+            Entity wagon = en.getKey();
+            if (wagon.level() == seat.level() && WagonCondition.broken(wagon) && en.getValue().pulledBy(wagon, seat)) {
+                return Component.translatable("message.tradewind_wagons.horse_held");
+            }
+        }
+        return null;
     }
 
     /** Right-clicking a tracked wagon with a wheel (tag tradewind_wagons:wheels) fits it: wear resets, broken clears. */

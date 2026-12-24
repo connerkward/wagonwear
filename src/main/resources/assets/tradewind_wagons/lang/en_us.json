@@ -3,6 +3,7 @@
   "message.tradewind_wagons.state.damaged": "The wagon's wheels are badly damaged — carry a spare wheel.",
   "message.tradewind_wagons.state.broken": "A wheel has given out. The wagon is stopped until a spare wheel is fitted.",
   "message.tradewind_wagons.condition": "Wheels: %s%%",
+  "message.tradewind_wagons.horse_held": "The cart behind has a broken wheel. The horse can't pull it until a spare is fitted.",
   "message.tradewind_wagons.replaced": "Fitted a fresh wheel.",
   "message.tradewind_wagons.good": "The wheels are in good condition.",
   "tooltip.tradewind_wagons.wheel_wear": "Wheel wear: %s%%"
