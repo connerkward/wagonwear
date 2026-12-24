@@ -1,0 +1,78 @@
+{
+  "mod": "wagonwear-mod",
+  "features": [
+    {
+      "id": "wheel-wear",
+      "name": "Distance, rough ground and passengers wear a wagon's or cart's wheels; roads halve it",
+      "stage": "agent-tested",
+      "evidence": "unit test WearModelTest (8/8 recorded in docs/experiments/2026-12-03-wagonwear-live-test.md); docs/experiments/2026-12-04-wear-mods-neoforge-1211-port.md: wear accrues on 1.21.1 server; terrain/load not seen in game",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "breakdown-stops-wagon",
+      "name": "A worn-out wagon stops and waits, never destroyed",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-04-wear-mods-neoforge-1211-port.md: broken flag at 100, wagon kept, survives restart; docs/experiments/2026-12-03-wagonwear-live-test.md: hold test on 1.20.1 (creeps 0.447 blocks in 100 ticks); not driven by a real player on 1.21.1",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "broken-look",
+      "name": "A broken wagon sits crooked on its axle, missing a wheel and smoking",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-07-hoofwear-client.md: 1.21.1 client shots 17, 24-26 (Conestoga, push cart, Icy's cart); docs/experiments/2026-12-03-wagonwear-broken-look-stills.md records Conner saying the Conestoga tilt 'looks good' but that was 1.20.1 version 0.2.0, so not counted",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "fit-spare-wheel",
+      "name": "Right-click with a spare wheel to fix it; a wheel taken off early keeps its wear",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-07-hoofwear-client.md: wheel fitting passes in survival client after 0.4.1 fix",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "trotting-wagons-iron-repair",
+      "name": "Trotting Wagons wagons wear the same way and an iron ingot patches the wear",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "farrier-wheel-repair",
+      "name": "With Better Horseshoes, the Farrier repairs worn wheels",
+      "stage": "agent-tested",
+      "evidence": "docs/experiments/2026-12-07-hoofwear-client.md: client shots 12-13 (worn wheel + iron)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "player-wagons-only",
+      "name": "Only wagons a player drives wear; parked and village wagons are left alone",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "broken-look-for-nearby-players",
+      "name": "A wagon broken by command or another mod shows the broken look to nearby players (1.1.1)",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    }
+  ],
+  "override": null
+}

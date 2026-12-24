@@ -14,8 +14,8 @@
     "game-mechanics"
   ],
   "curseforge_categories": [
-    "Adventure and RPG",
-    "Mobs"
+    "Mobs",
+    "Adventure and RPG"
   ],
   "dependencies": [
     {
@@ -79,6 +79,9 @@
   },
   "curseforge": {
     "project_id": 1878906,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/better-wagons-for-icys-better-horses"
+    "url": "https://www.curseforge.com/minecraft/mc-mods/better-wagons-for-icys-better-horses",
+    "files": {
+      "1.1.1": 10562231
+    }
   }
 }
